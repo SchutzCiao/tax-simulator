@@ -15,13 +15,13 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
-body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:#e8eaed;color:#292B2E;letter-spacing:0}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:#e8eaed;color:#292B2E;letter-spacing:0}
 .phone{max-width:430px;margin:0 auto;height:100dvh;background:#F2F3F5;display:flex;flex-direction:column;position:relative}
 header{background:#fff;padding-top:env(safe-area-inset-top);flex:none;border-bottom:1px solid #EBEEF0}
-.nav{height:44px;display:flex;align-items:center;position:relative}
-.nav .back{position:absolute;left:8px;color:#3385F5;font-size:16px;padding:10px 8px;cursor:pointer;background:none;border:none;font-family:inherit}
-.nav .title{flex:1;text-align:center;font-size:17px;font-weight:500}
-.nav .right{position:absolute;right:8px;color:#3385F5;font-size:16px;padding:10px 8px;cursor:pointer;background:none;border:none;font-family:inherit}
+.nav{height:44px;display:flex;align-items:center;position:relative;transform:translateZ(0)}
+.nav .back{line-height:24px;position:absolute;left:8px;color:#3385F5;font-size:16px;padding:10px 8px;cursor:pointer;background:none;border:none;font-family:inherit}
+.nav .title{flex:1;text-align:center;font-size:17px;line-height:44px;font-weight:600}
+.nav .right{line-height:24px;position:absolute;right:8px;color:#3385F5;font-size:16px;padding:10px 8px;cursor:pointer;background:none;border:none;font-family:inherit}
 .disclaimer{text-align:center;font-size:9px;color:#9EA6B0;padding:0 0 6px}
 main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
 .summary{background:#fff;padding:0 16px}
