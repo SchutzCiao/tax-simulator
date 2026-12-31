@@ -156,13 +156,13 @@ var isStandalone = window.matchMedia("(display-mode: standalone)").matches || wi
 
 var view = { name: "list", month: 12, expanded: false };
 var pressTimer=null;
-function pressStart(){ pressEnd(); pressTimer=setTimeout(function(){ go("entry"); },5000); }
+function pressStart(e){ if(e&&e.preventDefault)e.preventDefault(); pressEnd(); pressTimer=setTimeout(function(){ go("entry"); },5000); }
 function pressEnd(){ if(pressTimer){ clearTimeout(pressTimer); pressTimer=null; } }
 function go(name, month){ view.name = name; if (month) view.month = month; if (name === "detail") view.expanded = false; render(); document.querySelector(".phone").scrollTop = 0; }
 function header(title, backFn, rightText){
   return '<header><div class="nav">'
     + (backFn ? '<button class="back" onclick="' + backFn + '">〈 返回</button>' : '<button class="back" onclick="void(0)">〈 返回</button>')
-    + '<div class="title" onpointerdown="pressStart()" onpointerup="pressEnd()" onpointerleave="pressEnd()" onpointercancel="pressEnd()">' + title + '</div>'
+    + '<div class="title" onpointerdown="pressStart(event)" onpointerup="pressEnd()" onpointerleave="pressEnd()" onpointercancel="pressEnd()" ontouchstart="pressStart(event)" ontouchend="pressEnd()" ontouchcancel="pressEnd()" oncontextmenu="return false">' + title + '</div>'
     + (rightText ? '<button class="right" onclick="void(0)">' + rightText + '</button>' : '')
     + '</div><div class="disclaimer">非官方演示 · 虚构数据</div></header>';
 }
