@@ -287,6 +287,11 @@ function renderEntry(res){
     + '<textarea id="pasteBox" rows="4" placeholder="8000\t1000"></textarea>'
     + '<div class="btnrow"><button class="btn" onclick="importPaste()">导入</button></div>'
     + '<div class="note" id="pasteMsg"></div></div>';
+  html += '<div class="box"><label>数据备份（换图标/清缓存前先导出，存到备忘录；恢复时粘贴回来导入）</label>'
+    + '<textarea id="backupBox" rows="4" placeholder="点导出生成备份文本"></textarea>'
+    + '<div class="btnrow"><button class="btn ghost" onclick="exportBackup()">导出备份</button>'
+    + '<button class="btn" onclick="importBackup()">导入恢复</button></div>'
+    + '<div class="note" id="backupMsg"></div></div>';
   for (var m = 1; m <= 12; m++) {
     var mo = state.months[m - 1], r = res[m - 1], i = m - 1;
     html += '<div class="box"><div class="mhead"><div class="m">' + period(m)
@@ -350,6 +355,23 @@ function importPaste(){
   saveState(); render();
   var msg = document.getElementById("pasteMsg");
   if (msg) msg.textContent = "已导入" + n + "个月数据";
+}
+function exportBackup(){
+  var box = document.getElementById("backupBox");
+  box.value = JSON.stringify(state);
+  box.select();
+  var msg = document.getElementById("backupMsg");
+  if (navigator.clipboard) navigator.clipboard.writeText(box.value).then(function(){ msg.textContent = "已复制到剪贴板，粘贴到备忘录保存"; }, function(){ msg.textContent = "已生成在框里，长按全选复制保存"; });
+  else msg.textContent = "已生成在框里，长按全选复制保存";
+}
+function importBackup(){
+  var msg = document.getElementById("backupMsg");
+  try {
+    var s = JSON.parse(document.getElementById("backupBox").value.trim());
+    if (!s || !s.months || s.months.length !== 12) throw new Error("bad");
+    if (!confirm("导入备份会覆盖当前数据，继续？")) return;
+    state = s; saveState(); render();
+  } catch(e) { msg.textContent = "备份文本不对，检查是否完整粘贴"; }
 }
 function restoreDefaults(){
   if (confirm("恢复示例数据？当前填入的数据会被覆盖。")) { state = defaultState(); saveState(); render(); }
