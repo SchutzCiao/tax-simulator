@@ -75,6 +75,7 @@ summary{font-size:13px;color:#3385F5;cursor:pointer}
 .modal p{font-size:14px;line-height:24px;color:#292B2E}
 .modal .btn{width:100%;margin-top:16px}
 </style>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 </head>
 <body>
 <div class="phone" id="app"></div>
@@ -287,6 +288,9 @@ function renderEntry(res){
     + '<textarea id="pasteBox" rows="4" placeholder="8000\t1000"></textarea>'
     + '<div class="btnrow"><button class="btn" onclick="importPaste()">导入</button></div>'
     + '<div class="note" id="pasteMsg"></div></div>';
+  html += '<div class="box"><label>Excel 模板导入（填好模板文件后在这里上传，一次性导入全部数据）</label>'
+    + '<input type="file" accept=".xlsx,.xls" onchange="importExcel(this)">'
+    + '<div class="note" id="excelMsg"></div></div>';
   html += '<div class="box"><label>数据备份（换图标/清缓存前先导出，存到备忘录；恢复时粘贴回来导入）</label>'
     + '<textarea id="backupBox" rows="4" placeholder="点导出生成备份文本"></textarea>'
     + '<div class="btnrow"><button class="btn ghost" onclick="exportBackup()">导出备份</button>'
@@ -355,6 +359,42 @@ function importPaste(){
   saveState(); render();
   var msg = document.getElementById("pasteMsg");
   if (msg) msg.textContent = "已导入" + n + "个月数据";
+}
+function importExcel(input){
+  var msg = document.getElementById("excelMsg");
+  var file = input.files && input.files[0];
+  if (!file) return;
+  if (typeof XLSX === "undefined") { msg.textContent = "Excel 解析组件没加载出来，检查网络后刷新再试"; return; }
+  file.arrayBuffer().then(function(buf){
+    try {
+      var wb = XLSX.read(buf, { type: "array" });
+      var info = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1 });
+      var rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[1]], { header: 1 });
+      if (!confirm("导入 Excel 会覆盖当前数据，继续？")) return;
+      info.forEach(function(r){
+        if (!r[0] || r[1] === undefined || r[1] === "") return;
+        var k = String(r[0]);
+        if (k.indexOf("识别号") >= 0) state.taxpayerId = String(r[1]);
+        else if (k.indexOf("税务机关") >= 0) state.taxAuthority = String(r[1]);
+        else if (k.indexOf("年份") >= 0) state.year = parseInt(r[1], 10) || state.year;
+        else if (k.indexOf("扣缴义务人") >= 0) state.company = String(r[1]);
+      });
+      var n = 0;
+      rows.slice(1, 13).forEach(function(r, i){
+        if (r[1] === undefined || r[1] === "") return;
+        var mo = state.months[i];
+        mo.income = r2(parseFloat(r[1]) || 0);
+        mo.special = r2(parseFloat(r[2]) || 0); mo.split = splitSpecial(mo.special);
+        mo.extra = r2(parseFloat(r[3]) || 0);
+        mo.other = r2(parseFloat(r[4]) || 0);
+        mo.manualTax = (r[5] === undefined || r[5] === "") ? null : r2(parseFloat(r[5]) || 0);
+        n++;
+      });
+      saveState(); render();
+      var m2 = document.getElementById("excelMsg");
+      if (m2) m2.textContent = "已导入" + n + "个月数据";
+    } catch(e) { msg.textContent = "文件读不了，确认用的是模板格式"; }
+  });
 }
 function exportBackup(){
   var box = document.getElementById("backupBox");
