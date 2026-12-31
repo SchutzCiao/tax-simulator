@@ -161,7 +161,6 @@ function header(title, backFn, rightText){
     + (backFn ? '<button class="back" onclick="' + backFn + '">〈 返回</button>' : '<button class="back" onclick="void(0)">〈 返回</button>')
     + '<div class="title">' + title + '</div>'
     + (rightText ? '<button class="right" onclick="void(0)">' + rightText + '</button>' : '')
-    + '</div><div class="disclaimer">非官方演示 · 虚构数据</div></header>';
 }
 function sectionHead(t){ return '<div class="shead"><div class="bar"></div><div class="stitle">' + t + '</div></div>'; }
 function frow(lab, val){ return '<div class="frow"><div class="lab">' + lab + '</div><div class="val">' + val + '</div></div>'; }
