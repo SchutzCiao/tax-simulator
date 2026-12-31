@@ -18,7 +18,7 @@ html,body{height:100%}
 body{text-rendering:optimizeLegibility;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:#e8eaed;color:#292B2E;letter-spacing:0}
 .phone{max-width:430px;margin:0 auto;height:100dvh;background:#F2F3F5;position:relative;overflow-y:auto;-webkit-overflow-scrolling:touch}
 header{position:sticky;top:0;z-index:10;background:#fff;padding-top:env(safe-area-inset-top);border-bottom:1px solid #EBEEF0}
-.nav{height:44px;position:relative}
+.nav{height:44px;position:relative;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .nav .back{line-height:24px;position:absolute;top:0;left:8px;color:#3385F5;font-size:16px;padding:10px 8px;cursor:pointer;background:none;border:none;font-family:inherit}
 .nav .title{text-align:center;font-size:17px;line-height:44px;font-weight:600}
 .nav .right{line-height:24px;position:absolute;top:0;right:8px;color:#3385F5;font-size:16px;padding:10px 8px;cursor:pointer;background:none;border:none;font-family:inherit}
@@ -155,11 +155,14 @@ function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").rep
 var isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
 
 var view = { name: "list", month: 12, expanded: false };
+var pressTimer=null;
+function pressStart(){ pressEnd(); pressTimer=setTimeout(function(){ go("entry"); },5000); }
+function pressEnd(){ if(pressTimer){ clearTimeout(pressTimer); pressTimer=null; } }
 function go(name, month){ view.name = name; if (month) view.month = month; if (name === "detail") view.expanded = false; render(); document.querySelector(".phone").scrollTop = 0; }
 function header(title, backFn, rightText){
   return '<header><div class="nav">'
     + (backFn ? '<button class="back" onclick="' + backFn + '">〈 返回</button>' : '<button class="back" onclick="void(0)">〈 返回</button>')
-    + '<div class="title">' + title + '</div>'
+    + '<div class="title" onpointerdown="pressStart()" onpointerup="pressEnd()" onpointerleave="pressEnd()" onpointercancel="pressEnd()">' + title + '</div>'
     + (rightText ? '<button class="right" onclick="void(0)">' + rightText + '</button>' : '')
     + '</div><div class="disclaimer">非官方演示 · 虚构数据</div></header>';
 }
@@ -183,7 +186,7 @@ function renderList(res){
       + '<div class="cline">已申报税额： ' + money(r.tax) + '</div>'
       + '<div class="chev">〉</div></div>';
   }
-  html += '<div class="foot-links"><span onclick="go(\'entry\')">数据录入</span>'
+  html += '<div class="foot-links">'
     + (isStandalone ? '' : ' · <span onclick="openModal()">添加到主屏幕</span>')
     + '</div></main>';
   return html;
