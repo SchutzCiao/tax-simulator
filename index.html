@@ -102,12 +102,12 @@ function splitSpecial(total){
 function defaultState(){
   var months = [];
   for (var i = 0; i < 12; i++) months.push({ income: 8000, special: 1000, split: [480,160,40,320], extra: 0, other: 0, manualTax: null });
-  return { company: "示例科技有限公司", year: 2026, months: months };
+  return { company: "示例科技有限公司", taxpayerId: "示例纳税人识别号", taxAuthority: "示例市税务局", year: 2026, months: months };
 }
 function loadState(){
   try {
     var raw = localStorage.getItem(LS_KEY);
-    if (raw) { var s = JSON.parse(raw); if (s && s.months && s.months.length === 12) return s; }
+    if (raw) { var s = JSON.parse(raw); if (s && s.months && s.months.length === 12) { if (!s.taxpayerId) s.taxpayerId = "示例纳税人识别号"; if (!s.taxAuthority) s.taxAuthority = "示例市税务局"; return s; } }
   } catch (e) {}
   return defaultState();
 }
@@ -156,13 +156,13 @@ var isStandalone = window.matchMedia("(display-mode: standalone)").matches || wi
 
 var view = { name: "list", month: 12, expanded: false };
 var pressTimer=null;
-function pressStart(e){ if(e&&e.preventDefault)e.preventDefault(); pressEnd(); pressTimer=setTimeout(function(){ go("entry"); },5000); }
+function pressStart(e){ pressEnd(); pressTimer=setTimeout(function(){ go("entry"); },5000); }
 function pressEnd(){ if(pressTimer){ clearTimeout(pressTimer); pressTimer=null; } }
 function go(name, month){ view.name = name; if (month) view.month = month; if (name === "detail") view.expanded = false; render(); document.querySelector(".phone").scrollTop = 0; }
 function header(title, backFn, rightText){
   return '<header><div class="nav">'
     + (backFn ? '<button class="back" onclick="' + backFn + '">〈 返回</button>' : '<button class="back" onclick="void(0)">〈 返回</button>')
-    + '<div class="title" onpointerdown="pressStart(event)" onpointerup="pressEnd()" onpointerleave="pressEnd()" onpointercancel="pressEnd()" ontouchstart="pressStart(event)" ontouchend="pressEnd()" ontouchcancel="pressEnd()" oncontextmenu="return false">' + title + '</div>'
+    + '<div class="title" ontouchstart="pressStart(event)" ontouchend="pressEnd()" ontouchcancel="pressEnd()" oncontextmenu="return false">' + title + '</div>'
     + (rightText ? '<button class="right" onclick="void(0)">' + rightText + '</button>' : '')
     + '</div><div class="disclaimer">非官方演示 · 虚构数据</div></header>';
 }
@@ -203,8 +203,8 @@ function renderDetail(res){
   html += '<div class="section">' + sectionHead("纳税明细-基础情况")
     + frow("所得项目小类：", "正常工资薪金")
     + frow("扣缴义务人名称：", esc(state.company))
-    + frow("扣缴义务人纳税人识别号：", "示例纳税人识别号")
-    + frow("主管税务机关：", "示例市税务局")
+    + frow("扣缴义务人纳税人识别号：", esc(state.taxpayerId || "示例纳税人识别号"))
+    + frow("主管税务机关：", esc(state.taxAuthority || "示例市税务局"))
     + frow("申报渠道：", "其他")
     + frow("申报日期：", declDate(m))
     + frow("税款所属期：", period(m)) + '</div>';
@@ -276,6 +276,9 @@ function renderEntry(res){
   html += '<div class="box"><div class="grid2">'
     + '<div><label>扣缴义务人（公司名）</label><input type="text" value="' + esc(state.company) + '" onchange="setCompany(this.value)"></div>'
     + '<div><label>年份</label><input type="number" value="' + state.year + '" onchange="setYear(this.value)"></div>'
+    + '</div><div class="grid2" style="margin-top:10px">'
+    + '<div><label>扣缴义务人纳税人识别号</label><input type="text" autocomplete="off" autocapitalize="characters" value="' + esc(state.taxpayerId || "示例纳税人识别号") + '" onchange="setTaxpayerId(this.value)"></div>'
+    + '<div><label>主管税务机关</label><input type="text" autocomplete="off" value="' + esc(state.taxAuthority || "示例市税务局") + '" onchange="setTaxAuthority(this.value)"></div>'
     + '</div><div class="btnrow">'
     + '<button class="btn ghost" onclick="fillYear()">按1月填充全年</button>'
     + '<button class="btn ghost" onclick="restoreDefaults()">恢复示例数据</button>'
@@ -307,6 +310,8 @@ function renderEntry(res){
 }
 
 function setCompany(v){ state.company = v || "示例科技有限公司"; saveState(); render(); }
+function setTaxpayerId(v){ state.taxpayerId = (v || "").trim() || "示例纳税人识别号"; saveState(); render(); }
+function setTaxAuthority(v){ state.taxAuthority = (v || "").trim() || "示例市税务局"; saveState(); render(); }
 function setYear(v){ var y = parseInt(v, 10); if (y > 1900 && y < 2100) state.year = y; saveState(); render(); }
 function setField(i, f, v){ state.months[i][f] = r2(parseFloat(v) || 0); saveState(); render(); }
 function setSpecial(i, v){ var t = r2(parseFloat(v) || 0); state.months[i].special = t; state.months[i].split = splitSpecial(t); saveState(); render(); }
