@@ -1,0 +1,1 @@
+{"background_color": "#F2F3F5", "description": "非官方演示 · 虚构数据", "display": "standalone", "icons": [{"purpose": "any", "sizes": "any", "src": "./icon.svg", "type": "image/svg+xml"}], "lang": "zh-CN", "name": "个税模拟器", "orientation": "portrait", "scope": "./", "short_name": "个税模拟器", "start_url": "./index.html", "theme_color": "#ffffff"}

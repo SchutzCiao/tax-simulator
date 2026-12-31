@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>个税模拟器</title>
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="个税模拟器">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAO1klEQVR4nO2de1RVVRrAv/O45wKCj+QRIqOggCIqqIUPIi2fZGo6WebKmrIZV/Nw9Zh0xpopG9PJ1pStnpbTRPYwU/MxhoyY+ARFUhQfhKAIaiBvhcs9r/kDRUT2Oedezr13A9/vLxfrnnuP5/zOt7/97X32ZoYvuwYI0hqsp08AoReUAyGCciBEUA6ECMqBEEE5ECIoB0IE5UCIoBwIEZQDIYJyIERQDoQIyoEQQTkQIigHQgTlQIigHAgRlAMhgnIgRFAOhAjKgRBBORAiKAdCBOVAiKAcCBGUAyGCciBEUA6ECMqBEEE5ECIoB0IE5UCIoBwIEZQDIYJyIERQDoQIyoEQQTkQIigHQgTlQIigHAgRlAMhgnIgRFAOhAjKgRBBORAiKAdCBOVonaCujInfxrEwYSDnI5j4le6A9/QJuAqWgehg9sRFxaGjLBxMiubnxvO9ujGzP7H9UqOacjJj+nHLH7LaJdh/Vk47Le/Nl681mPPNLqUDytGzCzN9KD9rGB/UlVmeYt+QLRk5qocPM2sYP3s4f0eX6zFjSZLwp28aTDmlGbE8AAg8jIvixkVxdhkyCuSdp+S9+XKtjV5LOo4cPgKMjeSnxHDxYRx7o01YNEm4VKUeKJA1DgwPYB+7i0+K4YVbL8bocG7qYH7bcUNuaRDgyyT055r/ReAgMYJLjOBEGTIL5bTTcnqeXEOfJUx73+Mt0I9J6M8l9Ofiwzhra6rX2dWnkxt+Lm3ZvjAAo8K5x+L5kWFcK4cBAECtTX14te3K1TbdtqdGW54da9H+jKTAoXPyy5vtNfUUKdIuIwfLQEwI2+hEZKBOTu0jMKsesT7xma3s1nvcxcosnSZ099FKPP28mIX3WV7ZYnf6VHkWfj1c/yLzLCgKUGUGtCM5GICwADa2NzvsV+yocK6btwO9iUA/5p1HrPOTbfXizT9ebVDf3y0uSdLpQkyJ4ddnSznFjiW2TUyM5gP99E9VUuBfO51X0EVQLYfAwYBgNi6Uiw1lh/Zmu3o5372MCmLfeMj6wvoGpdnDufmYNHMYP/BOndjz4gThic+czAjmxhu6wt8cFosq6AobQJscFg7C/NmoIDYikI0OZqN7sQIxH3CYe/pzL0wQVqbefEAVFVam2tfM05EuOph9cAi/JcfhzPSuvlxUkH4lqbJO/XRfW9NeV+BhOTgW4kK5yCAmKoiNCGLD/VnelWW5R0bwFyqVbw7fvBM5xUraKXn8QB0Hfz/OknpKsonan2rJvJGGLu8Hu8WrVJY9PCyHosCiSZYwf/cVap8fL5RUqnvzb3ZuP0i3j4vy5jRPoWcXZmYc/9UhB57vwSHsqHD9uJdXqmw+RmPYAI+Xz1WALzLcdGlkBfaflf+2xZ51/payR1GFauT2zBtpERx5lH6XqNN9beStVLtCY9QA8HjkAICUXGnh/RaHeh8OoQIcL1FSTkipp+Squtbvw+q9YlIM76V5N/19mRmx/LdZhlQe0pvVKJ80sfOUnF3kZD/IDXheDrsM23Jkg1m9cSrr1MxC+WCBklEgl1/TeTavXFU3ZEu65/DkKMumnyRRq9x6nQX36IcNmwirdlHXfW2O5+UAgM3H9G+MQWrq1bWZ0sEC+fRlx6L12kxx9gjeovm0B/oxiRFc2mkdO0aGcXcbCBur94qXqmltUQDA4zlHIwVXlLNl5kTX4ir13wfEUw6aAQBlV9WtBjqrU4foSMwy8Nx4/bBRUKZ8dcjBzo/boUIOAPjfKQPB2sV8flDUdWp0ONc0bNsqD8Xx/QL0r+ryFLtEb7JxHVrk2Jffuhw2Ec78oqTkSh/tERdvavjpgguvaEmVmp6n4yjHwr0RxCaDZ+Gp0fph4/ujkkv/I2ZBRc4BAGcuK9X1qqzAuXL1XLlSeEVp/MflarX5wzx5kGtPeEO2NC6KeO8zC+UvMqSMQqJAkgJz1timDOKmD+UjCbXR0lr1nTTaG5RGaJFDBXjgvXpHS5Cmk1kol1SpId1vaTgkBXbkSmszpdvH/W+npl5dlyWty5KigtjpsfzkQVyLIaFl2+101kNvhxY5AMDNZnAsTB3cyn//QqUS0v1m8Gjs5ZbWqtHBbHSwY63wmcvKuXJlbCR3V1+uUZCiCtXfl5k+tJXfLbiiHC+hq62hSA43I3DwygP6U379fRmDtU4j/OoOhvSjXx2SjpfQVfagJSFFKATlQIigHAgRlAMhgnIgRFAOhAjKgRChos6x50Ufs14yjg5ms/7qo/GB1/9rp3ZaHm1g5ECIUBE5qOXpZNsxZ19nak5ML/Y/T3q1/XvcDEYOhAjKgRBBORAiKAdCBOVAiKAcCBGUAyGCciBEqCiCJb5Vp/uZ+QmWBQam6528pMz7zGbGSSHtJHJwLMyMo8LjTkX7kOPeSM7IyloAoL3MBuIQ7eNazjawIF8jUUGsiZPFOzntIFaH+7Mj+jiwNNgzCZaeXZgVKSYsipIYwfXtacLz07uHq1YfcSntQA4j63i2YGYc72WBV7e21Y8nRnXqIER7s+IjMFMHO7OiYFIM/9qDAtsun1haoF2OGbGcj+DkHZ6CfrQNquUQeJg3sk2BfUoM/yr64SxUyzErjvf3beuNTYrh/z7V2eDTuaFXDoE3LR98YDC/eHJ72yaJAuiVY6YZYaOJWcP45+5HPxyDUjkEHp40uxs5N57H+phDUCqHuWGjiWcSLI/Hox9GoVEOb4v5YaOJhfdbpuktF4k0QuNlmp9gcTpsFFWoPgJoH74kSbhcqx4qlEe80cpUgYhA9uv5Ou+YfJgurtl/c5WqQD9m+x+9tQ95dau97dvFuRnqIkefnuxjdzsfNq42qLpbHtWLanEF8VWlAAPDv6W17WPFtzZCnRwvTbRorzGtS+pJWWM1SABYnmK/SF5X2sjcALP2m6UcuuS4bwAXr7lqeJmxjRpXpNjthBC+7bi0I1dLHUNyYORwM14WeH68Viki96Jy0tgO08WVavOcoPnf39yhs6KlETlKa+haE9JFUCTHU2Msd2ruIP/lIdH4A5ucIZ4vv+UWygos2dxQZ9f5jj56EzhqbGq9pxfTdQ+0yBERyGpXIEprVd29LJojyvD2ratIf5gu5hoIPP0CdCIH5ftgmAgVcggcvD5N0M5D12VJsoOxfF++nHkjMz1yXk7O0H/eA/0Y3Q1KjSxy3TGgQo5nx1r6a24sbRNh00/OFAlW7RJVgJp69ZUthmaFGdkNo/PI4fki2Jh+3Fy9kvZ32WKNU7v+5v2i/HhG/uGEZLAyMUBvA2IA+Lm0szQrHpYjtAfzj+k6ky1sIiS3YQfJpdsc2KVgZJi+HPmdJnJ4uFn550yrn14bvz5brNDbwU8D42b4CDA0VKcAV1mntuVk2hceluOI3saZ9SIkH3TTkMSIPpzuftgnL3WWsAEel2P1XpG012sj64+IlZofMJGE/vp1+4MFnt+Lzm14WI5am/rRHmIPs8amfu6usOEjMJMH6ctx4CzK4Ua+PyqVVLUeGz7aI1bXuylsTB+q/w7ExWq1qMLM85kYzdE889nzckgKfNxa8Dhbpnx3xE1hg2Vg9gj9eQKmh42XJgrvzbH26k6pIZ6XAwBScqUW4yAAsDJVf5dXs7g3kgs18Dqr6QmHwEN8GLdxgffLSQKFilAhh6LCF5m3BIm003LWeTe17j4CvDBBf2J6ZZ160OzIYeEYAOBZmBHLb1rgvXKWdUw/jp5XsDxfIW1k+3FpQeL12YE19epbqe7bCu8P4wTt0eBGNh2V7Ka6wTLQfDiJY2FcFDcuiiu7qu7Jk/flyxmFsujR9JeKyAEAdhnW38gw3kixG5zU03ZiQ9mHDbzFr6iwIdvkBMiLkOQE+DKzhvFvz7YaUdal0CIHAGzNkRQVtp+QdrprX3t/X+a1B61G7sDuM7LpUwO9LDq/XO7pUiwtzQoAlNaq3x+V3t3lpok03byZD+ZYQ4ylgetc0G/q5q310/Ui1Hl6l1mK5ACA5T/ozdMyCV8r8/4ca7iBAXoAyC5SjrggO+6m+TLDFXc1rBpQ1KwAgHuuRw8f5t1HrUZG5wFAUmBFis4jbGQW0u0r2d3ZVesEyimQg67I4Qbiw7il04SeXYzmeskHxYIrOjffSJ/Celv6Ge6vdQ5FlZ4f4etEcvAsPDvW8vhIvTywGSVVrc9ib4Fd1n/K+9/ahLEMjI3UGsopLMPI4S6ig9nFk4XoYMea0RUp9gYDmahdAhVA27kZsXzvHkxTjhnSndHOeHTDlRvo+HL07sEsSLRMGsQ7WjT4ZJ9osF6uqFBxTdVuqlgG7u7rwKt8hSiHSxnUi3083nLfAGcK0puPSa0OB5K4XK0jh0NcqlY1Xth0G3T1VsxlSAg7fqAzZuzLl5dtd6zIQJp14ByUzBrpyHJ8fVh6J83hktqJi8riTQ2ODggfvWDm7TxAx3yzjiwHAKzNFL/MdKC4mXtRWbiuweZ4kTbznGkpQmmtipHDTazaZc/UXJGhiV2n5d+utTk39+x8uXL0gjl+rM0UPTsY20THl0NR4S+b7Jc1h80UFT7eIy7a2GCk40ri3R9NGAspvKJsdOrdPlfQ8eUAgBqbunQbcdTmYpU6P9n2yT4HXuFvlZxi5c0dbfKjpl59fr0zjZqL6BRyAMChc/L6rJZPpKzA14elRz+15ZSY0yJ8e0RatLHhQqUzmh0rVn6T7OSxLqIj1zla8N5u+/iB3B03qhHZRcqbqXbT321MOy3/eKb+ngguLpQdHMIF+DG+AnSxMrcPvMkKVNerlXXqsWIlPU8+cNZAEd69dCI56uywZr/454lCTrGyeq+ovW5YW1BUSM+T0/NkAGpaCKdghi+75ulzcICIQLaHj1ZV65pd1VihxcLB0N6c26Yut3faWeRo49oYogxohnE6S0KKOAHKgRBBORAiKAdCBOVAiKAcCBGUAyGCciBEUA6ECMqBEEE5ECIoB0IE5UCIoBwIEZQDIYJyIERQDoQIyoEQQTkQIigHQgTlQIigHAgRlAMhgnIgRFAOhAjKgRBBORAiKAdCBOVAiKAcCBGUAyGCciBEUA6ECMqBEEE5ECIoB0Lk/4vOCpRD/KmpAAAAAElFTkSuQmCC">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:#e8eaed;color:#292B2E;letter-spacing:0}
+.phone{max-width:430px;margin:0 auto;height:100dvh;background:#F2F3F5;display:flex;flex-direction:column;position:relative}
+header{background:#fff;padding-top:env(safe-area-inset-top);flex:none;border-bottom:1px solid #EBEEF0}
+.nav{height:44px;display:flex;align-items:center;position:relative}
+.nav .back{position:absolute;left:8px;color:#3385F5;font-size:16px;padding:10px 8px;cursor:pointer;background:none;border:none;font-family:inherit}
+.nav .title{flex:1;text-align:center;font-size:17px;font-weight:500}
+.nav .right{position:absolute;right:8px;color:#3385F5;font-size:16px;padding:10px 8px;cursor:pointer;background:none;border:none;font-family:inherit}
+.disclaimer{text-align:center;font-size:9px;color:#9EA6B0;padding:0 0 6px}
+main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+.summary{background:#fff;padding:0 16px}
+.summary .srow{height:44px;display:flex;align-items:center;justify-content:space-between;font-size:16px}
+.summary .srow+.srow{border-top:1px solid #EBEEF0}
+.qmark{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border:1.5px solid #3385F5;border-radius:50%;color:#3385F5;font-size:11px;vertical-align:-2px;margin:0 1px}
+.card{background:#fff;height:178px;margin-top:10px;padding:16px;position:relative;cursor:pointer}
+.card .chead{display:flex;justify-content:space-between;font-size:17px;margin-bottom:12px}
+.card .cline{font-size:15px;color:#9EA6B0;line-height:34px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .chev{position:absolute;right:16px;top:50%;transform:translateY(-50%);color:#c8ced6;font-size:20px}
+.foot-links{text-align:center;font-size:12px;color:#9EA6B0;padding:18px 0 6px}
+.foot-links span{cursor:pointer;padding:6px 4px}
+.section{background:#fff;margin-top:10px}
+.section:first-child{margin-top:10px}
+.shead{height:48px;display:flex;align-items:center;border-bottom:1px solid #EBEEF0;padding:0 16px}
+.shead .bar{width:4px;height:18px;border-radius:2px;background:#3385F5;margin-right:8px;flex:none}
+.shead .stitle{font-size:16px;font-weight:600}
+.frow{height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-size:15px}
+.frow .lab{color:#9EA6B0;flex:none}
+.frow .val{text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.link-row{height:40px;display:flex;align-items:center;justify-content:flex-end;padding:0 16px}
+.link{color:#3385F5;font-size:15px;cursor:pointer;background:none;border:none;font-family:inherit}
+.tip{background:#E8F2FF;padding:10px 16px;font-size:13px;line-height:19px;margin-top:10px}
+.tip .link{font-size:13px}
+.sub{background:#FAFAFF}
+.sub .frow .lab{padding-left:16px}
+.clickable{cursor:pointer}
+.policy-link{text-align:center;padding:22px 0}
+.filebar{background:#E8F2FF;height:52px;display:flex;align-items:center;padding:0 16px;font-size:14px;font-weight:600}
+.ptext{padding:12px 16px;font-size:14px;line-height:22px;white-space:pre-wrap}
+/* 数据录入 */
+.entry{padding:10px 12px}
+.entry .note{font-size:12px;color:#9EA6B0;line-height:18px;margin:4px 2px 10px}
+.entry .box{background:#fff;padding:12px;margin-bottom:10px}
+.entry label{font-size:13px;color:#9EA6B0;display:block;margin-bottom:4px}
+.entry input[type=text],.entry input[type=number],.entry textarea{width:100%;border:1px solid #dfe3e8;border-radius:6px;padding:8px;font-size:15px;font-family:inherit;color:#292B2E;background:#fff}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid4{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.mhead .m{font-size:16px;font-weight:600}
+.badge{font-size:11px;color:#e07b00;border:1px solid #e07b00;border-radius:8px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.btn{background:#3385F5;color:#fff;border:none;border-radius:6px;padding:9px 14px;font-size:14px;font-family:inherit;cursor:pointer}
+.btn.ghost{background:#fff;color:#3385F5;border:1px solid #3385F5}
+.btn.small{padding:4px 10px;font-size:12px}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+details{margin-top:10px}
+summary{font-size:13px;color:#3385F5;cursor:pointer}
+.modal-mask{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:10}
+.modal{background:#fff;border-radius:12px;width:82%;max-width:340px;padding:20px}
+.modal h3{font-size:16px;margin-bottom:12px}
+.modal p{font-size:14px;line-height:24px;color:#292B2E}
+.modal .btn{width:100%;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="phone" id="app"></div>
+<div class="modal-mask" id="modalMask">
+  <div class="modal">
+    <h3>添加到主屏幕</h3>
+    <p>1. 用 Safari 打开本页链接<br>2. 点底部「分享」按钮<br>3. 选「添加到主屏幕」</p>
+    <p style="color:#9EA6B0;font-size:12px;margin-top:8px">数据保存在本机，请在主屏幕图标里填写使用（与 Safari 标签页不互通）。</p>
+    <button class="btn" onclick="closeModal()">知道了</button>
+  </div>
+</div>
+<script>
+"use strict";
+var LS_KEY = "tax-simulator-v1";
+var BRACKETS = [
+  [36000, 0.03, 0], [144000, 0.10, 2520], [300000, 0.20, 16920],
+  [420000, 0.25, 31920], [660000, 0.30, 52920], [960000, 0.35, 85920],
+  [Infinity, 0.45, 181920]
+];
+function r2(v){ return Math.round(v * 100) / 100; }
+function splitSpecial(total){
+  var a = r2(total * 0.48), b = r2(total * 0.16), c = r2(total * 0.04);
+  return [a, b, c, r2(total - a - b - c)];
+}
+function defaultState(){
+  var months = [];
+  for (var i = 0; i < 12; i++) months.push({ income: 8000, special: 1000, split: [480,160,40,320], extra: 0, other: 0, manualTax: null });
+  return { company: "示例科技有限公司", year: 2026, months: months };
+}
+function loadState(){
+  try {
+    var raw = localStorage.getItem(LS_KEY);
+    if (raw) { var s = JSON.parse(raw); if (s && s.months && s.months.length === 12) return s; }
+  } catch (e) {}
+  return defaultState();
+}
+function saveState(){ try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {} }
+var state = loadState();
+
+/* 累计预扣法：返回每月计算结果数组（1月→12月） */
+function compute(st){
+  var cum = { income:0, exempt:0, basic:0, special:0, extra:0, other:0, pension:0, donation:0, paid:0, relief:0 };
+  return st.months.map(function(mo, i){
+    cum.income += +mo.income || 0;
+    cum.basic += 5000;
+    cum.special += +mo.special || 0;
+    cum.extra += +mo.extra || 0;
+    cum.other += +mo.other || 0;
+    var taxable = Math.max(0, cum.income - cum.exempt - cum.basic - cum.special - cum.extra - cum.other - cum.pension - cum.donation);
+    var rate = 0.03, quick = 0;
+    for (var k = 0; k < BRACKETS.length; k++) {
+      if (taxable <= BRACKETS[k][0]) { rate = BRACKETS[k][1]; quick = BRACKETS[k][2]; break; }
+    }
+    var cumTax = r2(taxable * rate - quick);
+    var autoTax = Math.max(0, r2(cumTax - cum.paid - cum.relief));
+    var tax = (mo.manualTax === null || mo.manualTax === undefined) ? autoTax : r2(+mo.manualTax || 0);
+    var res = {
+      month: i + 1, income: +mo.income || 0, special: +mo.special || 0,
+      cumIncome: r2(cum.income), cumExempt: 0, cumBasic: r2(cum.basic),
+      cumSpecial: r2(cum.special), cumExtra: r2(cum.extra), cumOther: r2(cum.other),
+      cumPension: 0, cumDonation: 0, taxable: r2(taxable),
+      rate: rate, quick: quick, cumTax: cumTax, cumPaid: r2(cum.paid), cumRelief: 0,
+      autoTax: autoTax, tax: tax, manual: mo.manualTax !== null && mo.manualTax !== undefined
+    };
+    cum.paid += tax;
+    return res;
+  });
+}
+function money(v){ return (+v || 0).toFixed(2) + "元"; }
+function mm(m){ return (m < 10 ? "0" : "") + m; }
+function period(m){ return state.year + "-" + mm(m); }
+function declDate(m){
+  var y = state.year, nm = m + 1;
+  if (nm > 12) { nm = 1; y += 1; }
+  return y + "-" + mm(nm) + "-15";
+}
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+var isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+
+var view = { name: "list", month: 12, expanded: false };
+function go(name, month){ view.name = name; if (month) view.month = month; if (name === "detail") view.expanded = false; render(); document.querySelector("main").scrollTop = 0; }
+function header(title, backFn, rightText){
+  return '<header><div class="nav">'
+    + (backFn ? '<button class="back" onclick="' + backFn + '">〈 返回</button>' : '<button class="back" onclick="void(0)">〈 返回</button>')
+    + '<div class="title">' + title + '</div>'
+    + (rightText ? '<button class="right" onclick="void(0)">' + rightText + '</button>' : '')
+    + '</div><div class="disclaimer">非官方演示 · 虚构数据</div></header>';
+}
+function sectionHead(t){ return '<div class="shead"><div class="bar"></div><div class="stitle">' + t + '</div></div>'; }
+function frow(lab, val){ return '<div class="frow"><div class="lab">' + lab + '</div><div class="val">' + val + '</div></div>'; }
+
+function renderList(res){
+  var totalIncome = res.reduce(function(s,r){ return s + r.income; }, 0);
+  var totalTax = res.reduce(function(s,r){ return s + r.tax; }, 0);
+  var html = header("收入纳税明细", null, "批量申诉") + '<main>';
+  html += '<div class="summary">'
+    + '<div class="srow"><div>个人所得税申报收入<span class="qmark">?</span>：</div><div>' + money(totalIncome) + '</div></div>'
+    + '<div class="srow"><div>已申报个人所得税额：</div><div>' + money(totalTax) + '</div></div></div>';
+  for (var m = 12; m >= 1; m--) {
+    var r = res[m - 1];
+    html += '<div class="card" onclick="go(\'detail\',' + m + ')">'
+      + '<div class="chead"><div>工资薪金</div><div>' + period(m) + '</div></div>'
+      + '<div class="cline">所得项目小类： 正常工资薪金</div>'
+      + '<div class="cline">扣缴义务人： ' + esc(state.company) + '</div>'
+      + '<div class="cline">收入： ' + money(r.income) + '</div>'
+      + '<div class="cline">已申报税额： ' + money(r.tax) + '</div>'
+      + '<div class="chev">〉</div></div>';
+  }
+  html += '<div class="foot-links"><span onclick="go(\'entry\')">数据录入</span>'
+    + (isStandalone ? '' : ' · <span onclick="openModal()">添加到主屏幕</span>')
+    + '</div></main>';
+  return html;
+}
+
+function renderDetail(res){
+  var m = view.month, r = res[m - 1], mo = state.months[m - 1];
+  var names = ["基本养老保险", "基本医疗保险", "失业保险", "住房公积金"];
+  var html = header("收入纳税明细详情", "go('list')", "申诉") + '<main>';
+  html += '<div class="section">' + sectionHead("纳税明细信息")
+    + frow("收入：", money(r.income))
+    + frow("已申报税额：", money(r.tax))
+    + '<div class="link-row"><button class="link" onclick="go(\'tax\',' + m + ')">查看税款计算 〉</button></div></div>';
+  html += '<div class="section">' + sectionHead("纳税明细-基础情况")
+    + frow("所得项目小类：", "正常工资薪金")
+    + frow("扣缴义务人名称：", esc(state.company))
+    + frow("扣缴义务人纳税人识别号：", "示例纳税人识别号")
+    + frow("主管税务机关：", "示例市税务局")
+    + frow("申报渠道：", "其他")
+    + frow("申报日期：", declDate(m))
+    + frow("税款所属期：", period(m)) + '</div>';
+  html += '<div class="tip">温馨提示：专项附加扣除和个人养老金已体现在税款计算过程中，在本期数据中不予显示。您可在“税款计算-累计收入与扣除详情”中查看。'
+    + '<button class="link" onclick="go(\'tax\',' + m + ')">查看税款计算</button></div>';
+  html += '<div class="section">' + sectionHead("本期收入与扣除详情")
+    + frow("本期收入：", money(r.income))
+    + frow("本期免税收入：", money(0))
+    + frow("本期减除费用：", money(5000))
+    + '<div class="frow clickable" onclick="toggleExpand()"><div class="lab">本期专项扣除：</div><div class="val">'
+    + money(r.special) + (view.expanded ? ' ▲' : ' ▼') + '</div></div>';
+  if (view.expanded) {
+    html += '<div class="sub">';
+    for (var i = 0; i < 4; i++) html += frow(names[i] + "：", money(mo.split[i]));
+    html += '</div>';
+  }
+  html += frow("本期其他扣除：", money(mo.other))
+    + frow("本期准予扣除的捐赠项目：", money(0)) + '</div></main>';
+  return html;
+}
+function toggleExpand(){ view.expanded = !view.expanded; render(); }
+
+function renderTax(res){
+  var m = view.month, r = res[m - 1];
+  var html = header("税款计算", "go('detail'," + m + ")", null) + '<main>';
+  html += '<div class="tip" style="margin-top:0">温馨提示：税款计算采用累计计税方式，累计收入与扣除详情数据已包括本期数据。此处数据为扣缴单位为您申报的数据，如有异议，请联系您的单位处理。</div>';
+  html += '<div class="section">' + sectionHead("累计收入与扣除详情")
+    + frow("累计收入：", money(r.cumIncome))
+    + frow("累计免税收入：", money(r.cumExempt))
+    + frow("累计减除费用：", money(r.cumBasic))
+    + frow("累计专项扣除：", money(r.cumSpecial))
+    + frow("累计专项附加扣除：", money(r.cumExtra))
+    + frow("累计其他扣除：", money(r.cumOther))
+    + frow("累计个人养老金：", money(r.cumPension))
+    + frow("累计准予扣除的捐赠额：", money(r.cumDonation))
+    + frow("累计应纳税所得额：", money(r.taxable)) + '</div>';
+  html += '<div class="section">' + sectionHead("税款计算")
+    + frow("累计应纳税所得额：", money(r.taxable))
+    + frow("税率/预扣率：", Math.round(r.rate * 100) + "%")
+    + frow("速算扣除数：", money(r.quick))
+    + frow("累计应纳税额：", money(r.cumTax))
+    + frow("累计已缴税额：", money(r.cumPaid))
+    + frow("累计减免税额：", money(r.cumRelief))
+    + frow("本期申报税额：", money(r.tax)) + '</div>';
+  html += '<div class="policy-link"><button class="link" onclick="go(\'policy\',' + m + ')">查看政策说明</button></div></main>';
+  return html;
+}
+
+function renderPolicy(){
+  var html = header("政策说明", "go('tax'," + view.month + ")", null) + '<main>';
+  html += '<div class="filebar">文件号：国家税务总局公告2018年第61号</div>';
+  html += '<div class="section">' + sectionHead("具体条款")
+    + '<div class="ptext">《个人所得税扣缴申报管理办法（试行）》（国家税务总局公告2018年第61号）第六条\n'
+    + '扣缴义务人向居民个人支付工资、薪金所得时，应当按照累计预扣法计算预扣税款，并按月办理扣缴申报。累计预扣法，是指扣缴义务人在一个纳税年度内预扣预缴税款时，以纳税人在本单位截至当前月份工资、薪金所得累计收入减除累计免税收入、累计减除费用、累计专项扣除、累计专项附加扣除和累计依法确定的其他扣除后的余额为累计预扣预缴应纳税所得额，适用个人所得税预扣率表一，计算累计应预扣预缴税额，再减除累计减免税额和累计已预扣预缴税额，其余额为本期应预扣预缴税额。余额为负值时，暂不退税。纳税年度终了后余额仍为负值时，由纳税人通过办理综合所得年度汇算清缴，税款多退少补。</div></div>';
+  html += '<div class="section">' + sectionHead("参考公式（具体以实际申报为准）")
+    + '<div class="ptext">本期应预扣预缴税额=（累计预扣预缴应纳税所得额×预扣率-速算扣除数）-累计已预扣预缴税额\n\n'
+    + '累计预扣预缴应纳税所得额=累计收入-累计免税收入-累计减除费用-累计专项扣除-累计专项附加扣除-累计依法确定的其他扣除\n\n'
+    + '其中：累计减除费用，按照5000元/月乘以纳税人当年截至本月在本单位的任职受雇月份数计算。</div></div></main>';
+  return html;
+}
+
+function numInput(label, val, onchange){
+  return '<div><label>' + label + '</label><input type="number" inputmode="decimal" step="0.01" value="' + val + '" onchange="' + onchange + '"></div>';
+}
+function renderEntry(res){
+  var names = ["基本养老保险", "基本医疗保险", "失业保险", "住房公积金"];
+  var html = header("数据录入", "go('list')", null) + '<main><div class="entry">';
+  html += '<div class="note">数据只保存在本机浏览器，请在主屏幕图标里填写使用（与 Safari 标签页不互通）。改前面月份，后面月份自动重算。</div>';
+  html += '<div class="box"><div class="grid2">'
+    + '<div><label>扣缴义务人（公司名）</label><input type="text" value="' + esc(state.company) + '" onchange="setCompany(this.value)"></div>'
+    + '<div><label>年份</label><input type="number" value="' + state.year + '" onchange="setYear(this.value)"></div>'
+    + '</div><div class="btnrow">'
+    + '<button class="btn ghost" onclick="fillYear()">按1月填充全年</button>'
+    + '<button class="btn ghost" onclick="restoreDefaults()">恢复示例数据</button>'
+    + '</div></div>';
+  html += '<div class="box"><label>Excel 粘贴导入（每行两列：收入 扣除，从1月起）</label>'
+    + '<textarea id="pasteBox" rows="4" placeholder="8000\t1000"></textarea>'
+    + '<div class="btnrow"><button class="btn" onclick="importPaste()">导入</button></div>'
+    + '<div class="note" id="pasteMsg"></div></div>';
+  for (var m = 1; m <= 12; m++) {
+    var mo = state.months[m - 1], r = res[m - 1], i = m - 1;
+    html += '<div class="box"><div class="mhead"><div class="m">' + period(m)
+      + (r.manual ? '<span class="badge">人工修改</span>' : '') + '</div>'
+      + (m > 1 ? '<button class="btn ghost small" onclick="copyPrev(' + i + ')">复制上月</button>' : '')
+      + '</div><div class="grid2">'
+      + numInput("收入", mo.income, "setField(" + i + ",'income',this.value)")
+      + numInput("专项扣除总额", mo.special, "setSpecial(" + i + ",this.value)")
+      + numInput("专项附加扣除", mo.extra, "setField(" + i + ",'extra',this.value)")
+      + numInput("其他扣除", mo.other, "setField(" + i + ",'other',this.value)")
+      + '</div><details><summary>专项扣除拆分（养老/医疗/失业/公积金）</summary><div class="grid4" style="margin-top:8px">';
+    for (var k = 0; k < 4; k++) html += numInput(names[k], mo.split[k], "setSplit(" + i + "," + k + ",this.value)");
+    html += '</div></details>'
+      + '<div style="margin-top:10px"><label>本期税额（自动 ' + r.autoTax.toFixed(2) + '，改后为人工修改）</label>'
+      + '<div style="display:flex;gap:10px"><input type="number" inputmode="decimal" step="0.01" value="' + r.tax + '" onchange="setTax(' + i + ',this.value)">'
+      + (r.manual ? '<button class="btn ghost small" style="flex:none" onclick="restoreAuto(' + i + ')">恢复自动</button>' : '')
+      + '</div></div></div>';
+  }
+  html += '</div></main>';
+  return html;
+}
+
+function setCompany(v){ state.company = v || "示例科技有限公司"; saveState(); render(); }
+function setYear(v){ var y = parseInt(v, 10); if (y > 1900 && y < 2100) state.year = y; saveState(); render(); }
+function setField(i, f, v){ state.months[i][f] = r2(parseFloat(v) || 0); saveState(); render(); }
+function setSpecial(i, v){ var t = r2(parseFloat(v) || 0); state.months[i].special = t; state.months[i].split = splitSpecial(t); saveState(); render(); }
+function setSplit(i, k, v){
+  state.months[i].split[k] = r2(parseFloat(v) || 0);
+  state.months[i].special = r2(state.months[i].split.reduce(function(s,x){ return s + x; }, 0));
+  saveState(); render();
+}
+function setTax(i, v){
+  var auto = compute(state)[i].autoTax, val = r2(parseFloat(v) || 0);
+  state.months[i].manualTax = (val === auto) ? null : val;
+  saveState(); render();
+}
+function restoreAuto(i){ state.months[i].manualTax = null; saveState(); render(); }
+function copyPrev(i){
+  var p = state.months[i - 1];
+  state.months[i] = { income: p.income, special: p.special, split: p.split.slice(), extra: p.extra, other: p.other, manualTax: null };
+  saveState(); render();
+}
+function fillYear(){
+  var p = state.months[0];
+  for (var i = 1; i < 12; i++) state.months[i] = { income: p.income, special: p.special, split: p.split.slice(), extra: p.extra, other: p.other, manualTax: null };
+  saveState(); render();
+}
+function importPaste(){
+  var text = document.getElementById("pasteBox").value.trim();
+  var lines = text.split(/\r?\n/).filter(function(l){ return l.trim(); });
+  var n = 0;
+  lines.slice(0, 12).forEach(function(line, i){
+    var parts = line.trim().split(/[\t,，\s]+/).map(function(x){ return parseFloat(x); });
+    if (isNaN(parts[0])) return;
+    state.months[i].income = r2(parts[0]);
+    if (!isNaN(parts[1])) { state.months[i].special = r2(parts[1]); state.months[i].split = splitSpecial(state.months[i].special); }
+    n++;
+  });
+  saveState(); render();
+  var msg = document.getElementById("pasteMsg");
+  if (msg) msg.textContent = "已导入" + n + "个月数据";
+}
+function restoreDefaults(){
+  if (confirm("恢复示例数据？当前填入的数据会被覆盖。")) { state = defaultState(); saveState(); render(); }
+}
+function openModal(){ document.getElementById("modalMask").style.display = "flex"; }
+function closeModal(){ document.getElementById("modalMask").style.display = "none"; }
+document.getElementById("modalMask").addEventListener("click", function(e){ if (e.target === this) closeModal(); });
+
+function render(){
+  var res = compute(state), html;
+  if (view.name === "detail") html = renderDetail(res);
+  else if (view.name === "tax") html = renderTax(res);
+  else if (view.name === "policy") html = renderPolicy();
+  else if (view.name === "entry") html = renderEntry(res);
+  else html = renderList(res);
+  var main = document.querySelector("main");
+  var st = main ? main.scrollTop : 0;
+  document.getElementById("app").innerHTML = html;
+  var nm = document.querySelector("main");
+  if (view.name === "entry" && nm) nm.scrollTop = st;
+}
+render();
+</script>
+</body>
+</html>
